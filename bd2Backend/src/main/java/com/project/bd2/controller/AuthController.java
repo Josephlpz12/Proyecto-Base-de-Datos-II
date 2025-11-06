@@ -13,7 +13,6 @@ public class AuthController {
     
     @PostMapping("/logout")
     public ResponseEntity<?> logout() {
-        // Lógica para invalidar la sesión/token
         return ResponseEntity.ok().body(Map.of(
             "mensaje", "Sesión cerrada exitosamente"
         ));

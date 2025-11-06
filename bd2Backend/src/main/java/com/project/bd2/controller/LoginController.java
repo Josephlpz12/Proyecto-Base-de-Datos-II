@@ -28,13 +28,13 @@ public ResponseEntity<Map<String, String>> login(@RequestBody DbLoginRequest req
         );
         return ResponseEntity.ok(Map.of(
             "mensaje", "Conexión exitosa a MySQL",
-            "database", conn.getCatalog()  // Muestra la BD conectada
+            "database", conn.getCatalog() 
         ));
     } catch (SQLException e) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
             .body(Map.of(
                 "error", "Falló la conexión a MySQL",
-                "detalle", e.getMessage()  // Mensaje específico de MySQL
+                "detalle", e.getMessage() 
             ));
     }
 }

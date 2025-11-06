@@ -16,9 +16,9 @@ public class TestController {
     @GetMapping("/test-db-connection")
     public ResponseEntity<String> testDatabaseConnection() {
         try {
-            // Realiza una consulta simple para verificar la conexión
-            String query = "SELECT 1"; // Esto es solo para verificar si MySQL responde
-            jdbcTemplate.execute(query); // Si esto no lanza error, la conexión está bien
+
+            String query = "SELECT 1";
+            jdbcTemplate.execute(query);
             return ResponseEntity.ok("Conexión a la base de datos exitosa");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error de conexión: " + e.getMessage());

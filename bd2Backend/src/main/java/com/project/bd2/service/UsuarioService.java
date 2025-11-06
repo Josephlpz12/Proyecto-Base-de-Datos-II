@@ -15,22 +15,18 @@ public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // Método para obtener todos los usuarios
     public List<Usuario> obtenerUsuarios() {
         return usuarioRepository.findAll();
     }
 
-    // Método para obtener un usuario por ID
     public Optional<Usuario> obtenerUsuarioPorId(Long id) {
         return usuarioRepository.findById(id);
     }
 
-    // Método para guardar un usuario
     public Usuario guardarUsuario(Usuario usuario) {
         return usuarioRepository.save(usuario);
     }
 
-    // Método para eliminar un usuario
     public void eliminarUsuario(Long id) {
         usuarioRepository.deleteById(id);
     }
